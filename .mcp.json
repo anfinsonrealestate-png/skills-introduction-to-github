@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "batchdata": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["tools/mcp/batchdata/batchdata_mcp_server.js"],
+      "env": { "BATCHDATA_API_KEY": "${BATCHDATA_API_KEY:-}" }
+    }
+  }
+}
