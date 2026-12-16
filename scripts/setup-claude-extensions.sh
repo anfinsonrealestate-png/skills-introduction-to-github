@@ -8,15 +8,7 @@ LOG="$ROOT/.claude/setup.log"
 exec >>"$LOG" 2>&1
 echo "== $(date -u +%FT%TZ) setup start"
 
-# 1) BatchData MCP server: install deps + compile once.
-MCP="$ROOT/tools/mcp/batchdata"
-if [ ! -f "$MCP/batchdata_mcp_server.js" ] || [ "$MCP/batchdata_mcp_server.ts" -nt "$MCP/batchdata_mcp_server.js" ]; then
-  (cd "$MCP" && npm ci --no-audit --no-fund --silent \
-    && npx --no-install tsc batchdata_mcp_server.ts --target ES2022 --module NodeNext --moduleResolution NodeNext --skipLibCheck) \
-    && echo "batchdata: built" || echo "batchdata: BUILD FAILED"
-fi
-
-# 2) AmazingPhotoVideo/ai-for-realtors skills. That repo has no license, so it is fetched
+# AmazingPhotoVideo/ai-for-realtors skills. That repo has no license, so it is fetched
 #    at a pinned, reviewed commit instead of being committed to this public repo.
 PIN=0662da38bda961770bc663e75aabc0667f8d9140
 SKILLS="listing-presentation lead-magnet-generator seller-persona-strategist ai-voice-agent listing-photo-enhancer objection-handler discovery-bot"
