@@ -35,3 +35,13 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Claude Code extensions (built / fetched by scripts/setup-claude-extensions.sh)
+.claude/setup.log
+.claude/skills/listing-presentation/
+.claude/skills/lead-magnet-generator/
+.claude/skills/seller-persona-strategist/
+.claude/skills/ai-voice-agent/
+.claude/skills/listing-photo-enhancer/
+.claude/skills/objection-handler/
+.claude/skills/discovery-bot/
